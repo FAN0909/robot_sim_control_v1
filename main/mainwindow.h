@@ -2,6 +2,9 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include <QFile>
+#include <QDebug>
+
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
@@ -14,6 +17,15 @@ class MainWindow : public QMainWindow
 public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
+
+    void InitUi();
+    void InitButton();
+
+    void LoadStyleFile();
+
+
+private slots:
+    void on_pushButton_open_model_clicked();
 
 private:
     Ui::MainWindow *ui;
