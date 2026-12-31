@@ -1,0 +1,76 @@
+C++ 头文件（RTL-24.03 / API v2.0.4）
+============================================================
+
+本目录是 C++ 二次开发用的**唯一权威头文件**，Windows / Linux 共用同一份。
+04-示例 里两个工程自带的 include/ 就是本目录的逐字节拷贝（CI 会校验一致性），
+不需要为了「整理引用路径」再手工改头文件。
+
+------------------------------------------------------------
+目录结构
+------------------------------------------------------------
+    c/
+        interface/     nrc_c_*.h          C 语言接口
+        parameter/     nrc_define.h        C 语言参数与结构体
+                       nrc_interface_parameter.h
+    cpp/
+        interface/     nrc_api.h           C++ 总入口（包含下列全部接口头）
+                       nrc_interface.h     连接、上电、状态查询、位置获取
+                       nrc_interface_motion.h  运动指令（robot_movej / movel /
+                                           start_jogging / stop_jogging ...）
+                       nrc_interface_servo.h   伺服跟踪
+                       nrc_interface_drag.h    拖拽
+                       nrc_interface_collision.h 碰撞
+                       nrc_interface_independent_axis.h 外部轴
+                       nrc_job_operate.h   作业文件
+                       nrc_queue_operate.h 运动队列
+                       nrc_io.h / nrc_modbus.h / nrc_track.h / nrc_dual_arm.h
+                       nrc_craft_*.h       工艺（焊接/激光/码垛/传送带/视觉）
+        parameter/     nrc_define.h        C++ 参数与结构体（MoveCmd 等）
+                       nrc_parameter.h    参数总入口
+                       nrc_*_parameter.h  各类参数
+
+⚠ C 与 C++ 的 nrc_define.h、nrc_interface_parameter.h **同名但内容不同**，
+  靠 c/ 与 cpp/ 两个目录区分，千万不要复制到同一个目录里。
+
+------------------------------------------------------------
+怎么用（构建配置）
+------------------------------------------------------------
+只需把本目录加入头文件搜索路径一次，然后按目录名写 include：
+
+    GCC / Clang / MinGW
+        -I<SDK>/01-头文件
+        源码里：#include "cpp/interface/nrc_api.h"
+
+    Visual Studio
+        项目属性 → C/C++ → 常规 → 附加包含目录：<SDK>\01-头文件
+        源码里：#include "cpp/interface/nrc_api.h"
+
+    Qt（qmake）
+        INCLUDEPATH += $$PWD/libs/include
+        源码里：#include "cpp/interface/nrc_api.h"
+
+C 语言工程用 c/ 下的头文件：
+        #include "c/interface/nrc_c_interface.h"
+
+注意：include 路径里写的是**目录名 + 文件名**（cpp/interface/xxx.h），
+不是只写文件名。若只写 #include "nrc_api.h"，需要额外把
+cpp/interface 单独加进搜索路径，不推荐（同名头文件会互相顶掉）。
+
+------------------------------------------------------------
+版本与配套
+------------------------------------------------------------
+    对应 API 版本  ：v2.0.4
+    对应产品版本   ：RTL-24.03（当前）
+    配套库         ：见 02-库文件/（按 平台-工具链-架构 分目录）
+    配套示例       ：见 04-示例/（Windows-VS2022 与 Linux-CMake 两个工程）
+    完整接口文档   ：在线文档站「上位机 → C++ → 接口说明」
+
+本头文件仅描述 RTL-24.03 / API v2.0.4 的公开接口；不能据此推断其他 API
+版本或控制器固件的兼容性。
+
+------------------------------------------------------------
+索引（相对本目录）
+------------------------------------------------------------
+    int nrc_host 库    ................... ../02-库文件/
+    可运行示例          ................... ../04-示例/
+    版本更新说明        ................... ../03-文档/

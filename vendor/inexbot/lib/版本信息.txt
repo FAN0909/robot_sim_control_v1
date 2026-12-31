@@ -1,0 +1,9 @@
+SDK 版本：v2.0.4
+适用固件：RTL-24.03
+平台/工具链：Linux-gcc9-x64
+配置：Release
+发布日期：2026-12-09
+SHA256：1ff8d8a940445b12d349522db36696c863227a194ef08fd3c4ee23e47b7d6953
+构建来源：NexTpLib cea58c7（VERSION 2.0.4）
+
+ABI 警告：MinGW 与 MSVC 库不可混用；Debug 与 Release 不可混用。
