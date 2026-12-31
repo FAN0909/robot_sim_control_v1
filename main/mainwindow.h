@@ -19,7 +19,6 @@ public:
     ~MainWindow();
 
     void InitUi();
-    void InitButton();
 
     void LoadStyleFile();
 

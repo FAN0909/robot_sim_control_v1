@@ -3,68 +3,137 @@
  <class>MainWindow</class>
  <widget class="QMainWindow" name="MainWindow">
   <property name="geometry">
-   <rect><x>0</x><y>0</y><width>900</width><height>620</height></rect>
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>900</width>
+    <height>620</height>
+   </rect>
   </property>
-  <property name="windowTitle"><string>机器人仿真</string></property>
+  <property name="windowTitle">
+   <string>机器人仿真</string>
+  </property>
   <widget class="QWidget" name="centralwidget">
-   <layout class="QVBoxLayout" name="mainLayout" stretch="0,1">
-    <property name="leftMargin"><number>16</number></property>
-    <property name="topMargin"><number>12</number></property>
-    <property name="rightMargin"><number>16</number></property>
-    <property name="bottomMargin"><number>12</number></property>
-    <property name="spacing"><number>10</number></property>
+   <layout class="QVBoxLayout" name="mainLayout" stretch="0,3,1">
+    <property name="spacing">
+     <number>10</number>
+    </property>
+    <property name="leftMargin">
+     <number>16</number>
+    </property>
+    <property name="topMargin">
+     <number>12</number>
+    </property>
+    <property name="rightMargin">
+     <number>16</number>
+    </property>
+    <property name="bottomMargin">
+     <number>12</number>
+    </property>
     <item>
      <layout class="QHBoxLayout" name="modelToolbarLayout" stretch="1,0">
       <item>
        <widget class="QLabel" name="label_view">
-        <property name="font"><font><pointsize>13</pointsize><bold>true</bold></font></property>
-        <property name="text"><string>三维视图</string></property>
+        <property name="font">
+         <font>
+          <pointsize>13</pointsize>
+          <bold>true</bold>
+         </font>
+        </property>
+        <property name="text">
+         <string>三维视图</string>
+        </property>
        </widget>
       </item>
       <item>
        <widget class="QPushButton" name="pushButton_open_model">
-        <property name="minimumSize"><size><width>100</width><height>32</height></size></property>
-        <property name="text"><string>导入模型</string></property>
+        <property name="minimumSize">
+         <size>
+          <width>100</width>
+          <height>32</height>
+         </size>
+        </property>
+        <property name="text">
+         <string>导入模型</string>
+        </property>
        </widget>
       </item>
      </layout>
     </item>
     <item>
      <widget class="GLView" name="widget_sim">
-      <property name="minimumSize"><size><width>240</width><height>160</height></size></property>
+      <property name="minimumSize">
+       <size>
+        <width>240</width>
+        <height>160</height>
+       </size>
+      </property>
       <property name="palette">
        <palette>
-          <active>
-           <colorrole role="Window">
-            <brush brushstyle="SolidPattern">
-             <color alpha="255"><red>36</red><green>45</green><blue>56</blue></color>
-            </brush>
-           </colorrole>
-          </active>
-          <inactive>
-           <colorrole role="Window">
-            <brush brushstyle="SolidPattern">
-             <color alpha="255"><red>36</red><green>45</green><blue>56</blue></color>
-            </brush>
-           </colorrole>
-          </inactive>
-          <disabled>
-           <colorrole role="Window">
-            <brush brushstyle="SolidPattern">
-             <color alpha="255"><red>36</red><green>45</green><blue>56</blue></color>
-            </brush>
-           </colorrole>
-          </disabled>
+        <active>
+         <colorrole role="Window">
+          <brush brushstyle="SolidPattern">
+           <color alpha="255">
+            <red>36</red>
+            <green>45</green>
+            <blue>56</blue>
+           </color>
+          </brush>
+         </colorrole>
+        </active>
+        <inactive>
+         <colorrole role="Window">
+          <brush brushstyle="SolidPattern">
+           <color alpha="255">
+            <red>36</red>
+            <green>45</green>
+            <blue>56</blue>
+           </color>
+          </brush>
+         </colorrole>
+        </inactive>
+        <disabled>
+         <colorrole role="Window">
+          <brush brushstyle="SolidPattern">
+           <color alpha="255">
+            <red>36</red>
+            <green>45</green>
+            <blue>56</blue>
+           </color>
+          </brush>
+         </colorrole>
+        </disabled>
        </palette>
       </property>
-      <property name="autoFillBackground"><bool>true</bool></property>
-      <property name="accessibleName"><string>三维视图</string></property>
+      <property name="accessibleName">
+       <string>三维视图</string>
+      </property>
+      <property name="autoFillBackground">
+       <bool>true</bool>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="logGroup">
+      <property name="title">
+       <string>日志输出</string>
+      </property>
+      <layout class="QVBoxLayout" name="logLayout">
+       <item>
+        <widget class="QPlainTextEdit" name="logOutput">
+         <property name="readOnly">
+          <bool>true</bool>
+         </property>
+         <property name="maximumBlockCount">
+          <number>1000</number>
+         </property>
+        </widget>
+       </item>
+      </layout>
      </widget>
     </item>
    </layout>
   </widget>
-  <widget class="QMenuBar" name="menubar"/>
-  <widget class="QStatusBar" name="statusbar"/>
  </widget>
  <customwidgets>
   <customwidget>

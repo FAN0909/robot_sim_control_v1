@@ -1,4 +1,5 @@
 #include "glview.h"
+#include "log.h"
 
 #include <QMatrix4x4>
 #include <QMouseEvent>
@@ -117,9 +118,9 @@ void GLView::setModel(const Model &newModel)
     uploadPending = true;
     resetView();
     if (!initializationError.isEmpty())
-        emit renderError(initializationError);
+        Log::error(tr("渲染错误：%1").arg(initializationError));
     else if (!isValid() && isVisible())
-        emit renderError(tr("无法创建 OpenGL 3.3 上下文。"));
+        Log::error(tr("渲染错误：无法创建 OpenGL 3.3 上下文。"));
     update();
 }
 
@@ -146,7 +147,7 @@ void GLView::initializeGL()
     }
     if (!initializationError.isEmpty()) {
         program.reset();
-        emit renderError(initializationError);
+        Log::error(tr("渲染错误：%1").arg(initializationError));
         return;
     }
 
@@ -196,7 +197,7 @@ void GLView::paintGL()
         vertexCount = vertexBuffer.size() == bytes ? int(model.vertices.size()) : 0;
         vertexBuffer.release();
         if (!vertexCount)
-            emit renderError(tr("模型顶点上传失败，请检查可用显存。"));
+            Log::error(tr("渲染错误：模型顶点上传失败，请检查可用显存。"));
     }
     // 在显示坐标中居中和缩放。取包围盒的半对角线作取景半径，旋转后模型也能完整显示。
     const QVector3D halfSize = model.maximum * 0.5f - model.minimum * 0.5f;

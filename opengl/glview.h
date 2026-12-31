@@ -20,9 +20,6 @@ public:
     ~GLView() override;
     void setModel(const Model &model);
 
-signals:
-    void renderError(const QString &message);
-
 protected:
     void initializeGL() override;
     void paintGL() override;
