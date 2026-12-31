@@ -25,6 +25,7 @@ public:
 
 private slots:
     void on_pushButton_open_model_clicked();
+    void on_pushButton_import_ur5e_clicked();
 
 private:
     Ui::MainWindow *ui;

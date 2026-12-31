@@ -8,4 +8,5 @@ HEADERS += \
 SOURCES += \
     $$PWD/glview.cpp \
     $$PWD/model/model.cpp \
-    $$PWD/model/modelloader.cpp
+    $$PWD/model/modelloader.cpp \
+    $$PWD/model/ur5e.cpp

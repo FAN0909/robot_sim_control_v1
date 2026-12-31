@@ -1,0 +1,11 @@
+<RCC>
+ <qresource prefix="/robotmodel">
+  <file>stl/ur5e/base.stl</file>
+  <file>stl/ur5e/shoulder.stl</file>
+  <file>stl/ur5e/upperarm.stl</file>
+  <file>stl/ur5e/forearm.stl</file>
+  <file>stl/ur5e/wrist1.stl</file>
+  <file>stl/ur5e/wrist2.stl</file>
+  <file>stl/ur5e/wrist3.stl</file>
+ </qresource>
+</RCC>

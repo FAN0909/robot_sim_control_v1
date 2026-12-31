@@ -62,3 +62,15 @@ void MainWindow::on_pushButton_open_model_clicked()
     ui->widget_sim->setModel(model);
 }
 
+void MainWindow::on_pushButton_import_ur5e_clicked()
+{
+    Model robot;
+    QString error;
+    if (!ModelLoader::loadUr5e(robot, error)) {
+        Log::error(tr("UR5e 整机导入失败：%1").arg(error));
+        return;
+    }
+    ui->widget_sim->setModel(robot);
+    Log::info(tr("已导入 UR5e 整机，共 %1 个三角形").arg(robot.vertices.size() / 3));
+}
+

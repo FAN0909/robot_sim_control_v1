@@ -21,6 +21,7 @@ include($$PWD/main/main.pri)
 include($$PWD/logging/logging.pri)
 include($$PWD/opengl/opengl.pri)
 RESOURCES += $$PWD/res/style/style.qrc
+RESOURCES += $$PWD/robotmodel/ur5e.qrc
 
 
 # Default rules for deployment.
