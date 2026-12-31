@@ -66,3 +66,21 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# Qt Creator local settings
+.qtcreator/
+*.pro.user*
+*.pro.shared*
+
+# Application build output (including extensionless Linux executables)
+/bin/
+
+# qmake generated files
+.qmake.stash
+.qmake.cache
+Makefile*
+moc_*.cpp
+moc_*.h
+ui_*.h
+qrc_*.cpp
+object_script.*
